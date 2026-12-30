@@ -191,6 +191,13 @@ function fillEdit() {
 $("#edit-field").onchange = fillEdit;
 function showProject(p) {
   state.project = p;
+  if (
+    state.book?.id !== p.book.id &&
+    state.books.some((book) => book.id === p.book.id)
+  ) {
+    $("#sample-select").value = p.book.id;
+    chooseBook(p.book.id);
+  }
   $("#empty-canvas").classList.add("hidden");
   $("#cover-workspace").classList.remove("hidden");
   $("#cover-image").src = `/api/projects/${p.id}/image?revision=${p.revision}`;

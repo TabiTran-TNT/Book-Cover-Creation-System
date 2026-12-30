@@ -18,7 +18,7 @@ Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c constraints.txt
 Copy-Item .env.example .env
 notepad .env
 ```
@@ -27,7 +27,7 @@ macOS / Linux:
 
 ```bash
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c constraints.txt
 cp .env.example .env
 # Mở .env bằng trình soạn thảo của bạn.
 ```
@@ -95,7 +95,7 @@ PNG dọc **1240 × 1754**, tỷ lệ xấp xỉ bìa tham chiếu 2481 × 3508 
 ## Kiểm thử và tái lập
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt -c constraints.txt
 python -m unittest discover -s tests -v
 python scripts/evaluate_qa.py
 ```
