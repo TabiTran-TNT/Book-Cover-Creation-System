@@ -1,0 +1,26 @@
+{
+  "name": "ZIM Academy",
+  "version": 1,
+  "wordmark": "ZIM ACADEMY",
+  "logo_asset": null,
+  "font_regular": "BeVietnamPro-Regular.ttf",
+  "font_bold": "BeVietnamPro-Bold.ttf",
+  "text_color": "#FFFFFF",
+  "palettes": {
+    "speaking": {"label": "Speaking · cam", "top": "#BC4F20", "bottom": "#66260F", "accent": "#FFD49C"},
+    "writing": {"label": "Writing Task 2 · xanh dương", "top": "#0876A8", "bottom": "#142857", "accent": "#BEE6FF"},
+    "task1": {"label": "Writing Task 1 · xanh lá", "top": "#3A7938", "bottom": "#103E27", "accent": "#E8F2AC"}
+  },
+  "width": 1240,
+  "height": 1754,
+  "safe_margin": 112,
+  "min_contrast": 4.5,
+  "min_font_size": 26,
+  "title_size": 174,
+  "subtitle_size": 76,
+  "edition_size": 64,
+  "logo_size": 38,
+  "art_y": 820,
+  "art_height": 850,
+  "notes": "Quy tắc suy ra từ bìa tham chiếu; đây không phải brand manual chính thức. Không đưa bìa của hai sách mục tiêu vào model."
+}

@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runtime/
+tmp/
+node_modules/
+*.zip
+assets/fonts/Arial*
+# Interior text is fetched from the publisher locally, not redistributed in Git.
+data/*-2026.txt
