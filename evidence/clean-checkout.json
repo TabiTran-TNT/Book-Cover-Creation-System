@@ -1,0 +1,11 @@
+{
+  "clean_checkout": true,
+  "api_key_present": false,
+  "downloaded_publisher_body_present": false,
+  "cached_books_tested": 2,
+  "edit_isolation": true,
+  "independent_ocr": true,
+  "draft_export": true,
+  "paid_api_calls": 0,
+  "hidden_dependency_on_original_workspace": false
+}
