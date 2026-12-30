@@ -1,0 +1,10 @@
+{
+  "browser": "Chromium/Chrome via Playwright",
+  "paid_ai_calls": 0,
+  "javascript_errors": [],
+  "cached_edit_isolation": true,
+  "release_blocked_without_new_review": true,
+  "library_and_brand_pages": true,
+  "mobile_width": 390,
+  "mobile_horizontal_overflow": false
+}

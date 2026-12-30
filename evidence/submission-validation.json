@@ -1,0 +1,27 @@
+{
+  "four_pngs_checked": true,
+  "dimensions": [
+    1240,
+    1754
+  ],
+  "exact_png_hashes": true,
+  "detail_change_pixel_bbox": [
+    115,
+    703,
+    409,
+    766
+  ],
+  "allowed_edition_bbox": [
+    112,
+    703,
+    414,
+    766
+  ],
+  "unchanged_illustration_and_background_on_detail_edit": true,
+  "brand_change_keeps_illustration_and_text": true,
+  "selected_final_covers_pass_ocr_and_visual_qa": true,
+  "target_cover_not_in_references": true,
+  "uncut_videos": 5,
+  "explanation_A4_pages": 1,
+  "secrets_and_publisher_body_removed_from_distribution": true
+}

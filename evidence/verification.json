@@ -1,0 +1,56 @@
+{
+  "01-speaking-before": {
+    "id": "5e6b0d887c664b17",
+    "revision": 1,
+    "layers": {
+      "background": "a8b3d268f9c628246c2510ad874b2c8f87501593f6d50b9db75814c659e98d56",
+      "illustration": "741b706cd4367f13641c824e9674d903550f132d6de1a58da23c2586b347a732",
+      "typography": "f7ce4dce6ad95d0d2f36bd9b70c0dfe51168a3a75b03c13e11c4c6c39df33d49"
+    },
+    "png_sha256": "5d4d821af3513a1c69fb5595726e9ad57165f3ec965b23ea15346cf3bed3a182",
+    "release_allowed": true
+  },
+  "02-speaking-after-detail": {
+    "id": "5e6b0d887c664b17",
+    "revision": 2,
+    "layers": {
+      "background": "a8b3d268f9c628246c2510ad874b2c8f87501593f6d50b9db75814c659e98d56",
+      "illustration": "741b706cd4367f13641c824e9674d903550f132d6de1a58da23c2586b347a732",
+      "typography": "d74056b14b038713dd9891a5ddea9609b2a6669dc063604221fbe7e9da40567e"
+    },
+    "png_sha256": "440a8c29465ea49371758aa63e357936767623d494b128284d7f7945311357e0",
+    "release_allowed": true
+  },
+  "03-speaking-after-brand": {
+    "id": "5e6b0d887c664b17",
+    "revision": 3,
+    "layers": {
+      "background": "1c05d42fa0e69d8beaaa18e126b84d6ba2ec837341dca4717bdbebf4b770d747",
+      "illustration": "741b706cd4367f13641c824e9674d903550f132d6de1a58da23c2586b347a732",
+      "typography": "d74056b14b038713dd9891a5ddea9609b2a6669dc063604221fbe7e9da40567e"
+    },
+    "png_sha256": "59bb9e8e9dee806ae08a41c9f74f9f1c461cb4707fcfbe5e54599fdad6e2616b",
+    "release_allowed": true
+  },
+  "04-writing-second-book": {
+    "id": "49e7af120cbb4e25",
+    "revision": 1,
+    "layers": {
+      "background": "35f57850b9faf97c4e788041b2360fd299b9239107c1477cc198af94d1c0c09c",
+      "illustration": "312e655d3629420ad52dbfd6b21a8d64a1e269bdde927a0f16353ff149a071f2",
+      "typography": "229c2b775ffb064caa16b26bddceca5011a3a7acf42e4abc7a997b8318f36ec4"
+    },
+    "png_sha256": "fb863410b5db6a223c5f97840dd70d14515b390d96442c2c284f4679a48076c7",
+    "release_allowed": true
+  },
+  "edit_isolation": {
+    "background": true,
+    "illustration": true,
+    "typography": false
+  },
+  "brand_isolation": {
+    "background": false,
+    "illustration": true,
+    "typography": true
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "currency": "USD",
+  "type": "Usage-based estimate, NOT an invoice or verified billed spend",
+  "rate_assumptions_per_million": {
+    "gpt-4.1-mini_input": 0.4,
+    "gpt-4.1-mini_cached_input": 0.1,
+    "gpt-4.1-mini_output": 1.6,
+    "gpt-image-2_text_input": 5,
+    "gpt-image-2_image_input": 8,
+    "gpt-image-2_image_output": 30
+  },
+  "pricing_sources": [
+    "https://developers.openai.com/api/docs/pricing?image-pricing-expanded=true&latest-pricing-expanded=true",
+    "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+  ],
+  "pricing_note": "Conservative Standard image-token assumptions; provider pricing UI distinguishes Standard/Batch. Verify actual billing in dashboard. No taxes, exchange rate, hosting or Codex subscription included.",
+  "logged_calls": 15,
+  "generated_illustrations": 3,
+  "estimated_total_logged_usd": 0.182292,
+  "estimated_per_generated_illustration_including_logged_analysis_and_review_usd": 0.060764,
+  "estimated_per_two_selected_books_including_rejected_trial_usd": 0.091146,
+  "coverage_note": "Early legacy reviews without persistent request log may be missing. These figures summarize preserved API usage, not all possible billed requests.",
+  "calls": [
+    {
+      "kind": "concept",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 8057,
+        "completion_tokens": 570,
+        "total_tokens": 8627,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 8.05,
+      "request_id": "chatcmpl-F0dcy9F3UKn9j6lmtydkuszLEF07y",
+      "source_project": "49e7af120cbb4e25",
+      "estimated_usd": 0.004135
+    },
+    {
+      "kind": "illustration",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 161,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 161
+        },
+        "output_tokens": 1756,
+        "output_tokens_details": {
+          "image_tokens": 1756,
+          "text_tokens": 0
+        },
+        "total_tokens": 1917
+      },
+      "seconds": 32.45,
+      "request_id": null,
+      "source_project": "49e7af120cbb4e25",
+      "estimated_usd": 0.053485
+    },
+    {
+      "kind": "visual_review",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 3692,
+        "completion_tokens": 146,
+        "total_tokens": 3838,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 5.89,
+      "request_id": "chatcmpl-F0ddg7YNngumm5ro6OYhp9O3ymCXJ",
+      "source_project": "49e7af120cbb4e25",
+      "estimated_usd": 0.00171
+    },
+    {
+      "kind": "visual_review",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 3778,
+        "completion_tokens": 62,
+        "total_tokens": 3840,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 3.94,
+      "request_id": "chatcmpl-F0dgJM7SWQyvBxajTxKtdhwrE2Gok",
+      "source_project": "49e7af120cbb4e25",
+      "estimated_usd": 0.00161
+    },
+    {
+      "kind": "visual_review",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 1954,
+        "completion_tokens": 14,
+        "total_tokens": 1968,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 4.03,
+      "request_id": "chatcmpl-F0djlCIQhnDjT43RSMHNOAsyyUJyL",
+      "source_project": "49e7af120cbb4e25",
+      "estimated_usd": 0.000804
+    },
+    {
+      "kind": "concept",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 6350,
+        "completion_tokens": 569,
+        "total_tokens": 6919,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 8.62,
+      "request_id": "chatcmpl-F0dUfPvEpqej91LnAyKozXxclXrDO",
+      "source_project": "e981dcfe246d46e1",
+      "estimated_usd": 0.00345
+    },
+    {
+      "kind": "illustration",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 171,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 171
+        },
+        "output_tokens": 1756,
+        "output_tokens_details": {
+          "image_tokens": 1756,
+          "text_tokens": 0
+        },
+        "total_tokens": 1927
+      },
+      "seconds": 38.12,
+      "request_id": null,
+      "source_project": "e981dcfe246d46e1",
+      "estimated_usd": 0.053535
+    },
+    {
+      "kind": "visual_review",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 3674,
+        "completion_tokens": 40,
+        "total_tokens": 3714,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 3.52,
+      "request_id": null,
+      "source_project": "5e6b0d887c664b17",
+      "estimated_usd": 0.001534
+    },
+    {
+      "kind": "visual_review",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 3674,
+        "completion_tokens": 40,
+        "total_tokens": 3714,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 9.72,
+      "request_id": null,
+      "source_project": "5e6b0d887c664b17",
+      "estimated_usd": 0.001534
+    },
+    {
+      "kind": "visual_review",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 3674,
+        "completion_tokens": 40,
+        "total_tokens": 3714,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 3.59,
+      "request_id": "chatcmpl-F0dcblGIFfJAKWOS7vhwWj77lM6Gr",
+      "source_project": "5e6b0d887c664b17",
+      "estimated_usd": 0.001534
+    },
+    {
+      "kind": "visual_review",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 1938,
+        "completion_tokens": 14,
+        "total_tokens": 1952,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 2.88,
+      "request_id": "chatcmpl-F0drJH6vrTiRH3shBdrq3RyPBEk1V",
+      "source_project": "5e6b0d887c664b17",
+      "estimated_usd": 0.000798
+    },
+    {
+      "kind": "concept",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 6350,
+        "completion_tokens": 398,
+        "total_tokens": 6748,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 5.36,
+      "request_id": "chatcmpl-F0dY6BTdbpQvDAz19MTX2W7bQWVVq",
+      "source_project": "b661e1bca34946f9",
+      "estimated_usd": 0.001334
+    },
+    {
+      "kind": "illustration",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 171,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 171
+        },
+        "output_tokens": 1756,
+        "output_tokens_details": {
+          "image_tokens": 1756,
+          "text_tokens": 0
+        },
+        "total_tokens": 1927
+      },
+      "seconds": 36.36,
+      "request_id": null,
+      "source_project": "b661e1bca34946f9",
+      "estimated_usd": 0.053535
+    },
+    {
+      "kind": "visual_review",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 3657,
+        "completion_tokens": 190,
+        "total_tokens": 3847,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 5.66,
+      "request_id": "chatcmpl-F0dYoi6lElA0BZFt466nmRaveJDfy",
+      "source_project": "b661e1bca34946f9",
+      "estimated_usd": 0.001767
+    },
+    {
+      "kind": "visual_review",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 3657,
+        "completion_tokens": 40,
+        "total_tokens": 3697,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 3.61,
+      "request_id": "chatcmpl-F0dZ2yZ8wDmOsDY0x0r8YBoGUt3N9",
+      "source_project": "b661e1bca34946f9",
+      "estimated_usd": 0.001527
+    }
+  ]
+}

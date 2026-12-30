@@ -1,0 +1,571 @@
+{
+  "scope": "7 ca tổng hợp có gán nhãn theo mục tiêu dễ đọc/hoàn chỉnh. Không phải benchmark ảnh thực; không dùng API trong phép đo này.",
+  "condition": "Thông tin bắt buộc dễ đọc và không mất; hình minh họa phải hiện diện.",
+  "confusion_matrix": {
+    "true_reject": 4,
+    "false_reject": 1,
+    "false_accept": 1,
+    "true_accept": 1
+  },
+  "precision_reject": 0.8,
+  "recall_reject": 0.8,
+  "release_policy": "Fail closed: technical AND evidence AND independent visual review. Chưa kiểm chứng tỷ lệ lỗi của model thị giác trên tập ảnh thực.",
+  "cases": [
+    {
+      "case": "01-valid",
+      "ground_truth_acceptable": true,
+      "technical_predicted_acceptable": true,
+      "reason_for_ground_truth": "Đủ chữ, tương phản cao, không tràn; fixture hợp lệ trong phạm vi hình học.",
+      "checks": [
+        {
+          "code": "dimensions",
+          "label": "PNG dọc, cạnh ngắn ≥ 1240 px",
+          "passed": true,
+          "measured": [
+            1240,
+            1754
+          ],
+          "threshold": ">=1240 px, portrait"
+        },
+        {
+          "code": "ratio",
+          "label": "Tỷ lệ theo bìa tham chiếu",
+          "passed": true,
+          "measured": 0.70696,
+          "threshold": "0.70724 ± 0.002"
+        },
+        {
+          "code": "safe_area",
+          "label": "Chữ nằm trọn trong vùng an toàn",
+          "passed": true,
+          "measured": "Tất cả nằm trong lề",
+          "threshold": "112 px"
+        },
+        {
+          "code": "text_overlap",
+          "label": "Các dòng chữ không chồng lấn",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "contrast",
+          "label": "Độ tương phản chữ tối thiểu",
+          "passed": true,
+          "measured": 7.85,
+          "threshold": 4.5
+        },
+        {
+          "code": "font_size",
+          "label": "Cỡ chữ tối thiểu",
+          "passed": true,
+          "measured": 38,
+          "threshold": 26
+        },
+        {
+          "code": "art_text",
+          "label": "Vùng hình không đè vùng chữ",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "required_text",
+          "label": "Đủ tiêu đề, tên bộ và kỳ phát hành",
+          "passed": true,
+          "measured": {
+            "title": "IELTS",
+            "subtitle": "Speaking Tests\nAnalysis",
+            "edition": "06–2026"
+          },
+          "threshold": "Không rỗng"
+        },
+        {
+          "code": "source",
+          "label": "Có nguồn nội dung và trang bìa đã loại",
+          "passed": true,
+          "measured": "https://zim.vn/sach/ielts-speaking-tests-analysis-june-2026-tong-hop-va-giai-de-thi-ielts-speaking-thang-062026",
+          "threshold": "Nội dung có provenance, không có trang 1"
+        }
+      ]
+    },
+    {
+      "case": "02-low-contrast",
+      "ground_truth_acceptable": false,
+      "technical_predicted_acceptable": false,
+      "reason_for_ground_truth": "Đổi màu chữ gần màu nền, chữ khó đọc.",
+      "checks": [
+        {
+          "code": "dimensions",
+          "label": "PNG dọc, cạnh ngắn ≥ 1240 px",
+          "passed": true,
+          "measured": [
+            1240,
+            1754
+          ],
+          "threshold": ">=1240 px, portrait"
+        },
+        {
+          "code": "ratio",
+          "label": "Tỷ lệ theo bìa tham chiếu",
+          "passed": true,
+          "measured": 0.70696,
+          "threshold": "0.70724 ± 0.002"
+        },
+        {
+          "code": "safe_area",
+          "label": "Chữ nằm trọn trong vùng an toàn",
+          "passed": true,
+          "measured": "Tất cả nằm trong lề",
+          "threshold": "112 px"
+        },
+        {
+          "code": "text_overlap",
+          "label": "Các dòng chữ không chồng lấn",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "contrast",
+          "label": "Độ tương phản chữ tối thiểu",
+          "passed": false,
+          "measured": 1.23,
+          "threshold": 4.5
+        },
+        {
+          "code": "font_size",
+          "label": "Cỡ chữ tối thiểu",
+          "passed": true,
+          "measured": 38,
+          "threshold": 26
+        },
+        {
+          "code": "art_text",
+          "label": "Vùng hình không đè vùng chữ",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "required_text",
+          "label": "Đủ tiêu đề, tên bộ và kỳ phát hành",
+          "passed": true,
+          "measured": {
+            "title": "IELTS",
+            "subtitle": "Speaking Tests\nAnalysis",
+            "edition": "06–2026"
+          },
+          "threshold": "Không rỗng"
+        },
+        {
+          "code": "source",
+          "label": "Có nguồn nội dung và trang bìa đã loại",
+          "passed": true,
+          "measured": "https://zim.vn/sach/ielts-speaking-tests-analysis-june-2026-tong-hop-va-giai-de-thi-ielts-speaking-thang-062026",
+          "threshold": "Nội dung có provenance, không có trang 1"
+        }
+      ]
+    },
+    {
+      "case": "03-long-unbroken-title",
+      "ground_truth_acceptable": false,
+      "technical_predicted_acceptable": false,
+      "reason_for_ground_truth": "Từ quá dài tràn khỏi bìa.",
+      "checks": [
+        {
+          "code": "dimensions",
+          "label": "PNG dọc, cạnh ngắn ≥ 1240 px",
+          "passed": true,
+          "measured": [
+            1240,
+            1754
+          ],
+          "threshold": ">=1240 px, portrait"
+        },
+        {
+          "code": "ratio",
+          "label": "Tỷ lệ theo bìa tham chiếu",
+          "passed": true,
+          "measured": 0.70696,
+          "threshold": "0.70724 ± 0.002"
+        },
+        {
+          "code": "safe_area",
+          "label": "Chữ nằm trọn trong vùng an toàn",
+          "passed": false,
+          "measured": [
+            "title"
+          ],
+          "threshold": "112 px"
+        },
+        {
+          "code": "text_overlap",
+          "label": "Các dòng chữ không chồng lấn",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "contrast",
+          "label": "Độ tương phản chữ tối thiểu",
+          "passed": true,
+          "measured": 7.85,
+          "threshold": 4.5
+        },
+        {
+          "code": "font_size",
+          "label": "Cỡ chữ tối thiểu",
+          "passed": true,
+          "measured": 38,
+          "threshold": 26
+        },
+        {
+          "code": "art_text",
+          "label": "Vùng hình không đè vùng chữ",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "required_text",
+          "label": "Đủ tiêu đề, tên bộ và kỳ phát hành",
+          "passed": true,
+          "measured": {
+            "title": "UNBREAKABLETITLEUNBREAKABLETITLEUNBREAKABLETITLEUNBREAKABLETITLEUNBREAKABLETITLEUNBREAKABLETITLE",
+            "subtitle": "Speaking Tests\nAnalysis",
+            "edition": "06–2026"
+          },
+          "threshold": "Không rỗng"
+        },
+        {
+          "code": "source",
+          "label": "Có nguồn nội dung và trang bìa đã loại",
+          "passed": true,
+          "measured": "https://zim.vn/sach/ielts-speaking-tests-analysis-june-2026-tong-hop-va-giai-de-thi-ielts-speaking-thang-062026",
+          "threshold": "Nội dung có provenance, không có trang 1"
+        }
+      ]
+    },
+    {
+      "case": "04-missing-edition",
+      "ground_truth_acceptable": false,
+      "technical_predicted_acceptable": false,
+      "reason_for_ground_truth": "Thiếu kỳ phát hành bắt buộc.",
+      "checks": [
+        {
+          "code": "dimensions",
+          "label": "PNG dọc, cạnh ngắn ≥ 1240 px",
+          "passed": true,
+          "measured": [
+            1240,
+            1754
+          ],
+          "threshold": ">=1240 px, portrait"
+        },
+        {
+          "code": "ratio",
+          "label": "Tỷ lệ theo bìa tham chiếu",
+          "passed": true,
+          "measured": 0.70696,
+          "threshold": "0.70724 ± 0.002"
+        },
+        {
+          "code": "safe_area",
+          "label": "Chữ nằm trọn trong vùng an toàn",
+          "passed": true,
+          "measured": "Tất cả nằm trong lề",
+          "threshold": "112 px"
+        },
+        {
+          "code": "text_overlap",
+          "label": "Các dòng chữ không chồng lấn",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "contrast",
+          "label": "Độ tương phản chữ tối thiểu",
+          "passed": true,
+          "measured": 7.85,
+          "threshold": 4.5
+        },
+        {
+          "code": "font_size",
+          "label": "Cỡ chữ tối thiểu",
+          "passed": true,
+          "measured": 38,
+          "threshold": 26
+        },
+        {
+          "code": "art_text",
+          "label": "Vùng hình không đè vùng chữ",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "required_text",
+          "label": "Đủ tiêu đề, tên bộ và kỳ phát hành",
+          "passed": false,
+          "measured": {
+            "title": "IELTS",
+            "subtitle": "Speaking Tests\nAnalysis",
+            "edition": ""
+          },
+          "threshold": "Không rỗng"
+        },
+        {
+          "code": "source",
+          "label": "Có nguồn nội dung và trang bìa đã loại",
+          "passed": true,
+          "measured": "https://zim.vn/sach/ielts-speaking-tests-analysis-june-2026-tong-hop-va-giai-de-thi-ielts-speaking-thang-062026",
+          "threshold": "Nội dung có provenance, không có trang 1"
+        }
+      ]
+    },
+    {
+      "case": "05-art-under-text",
+      "ground_truth_acceptable": false,
+      "technical_predicted_acceptable": false,
+      "reason_for_ground_truth": "Minh họa xâm phạm khối chữ.",
+      "checks": [
+        {
+          "code": "dimensions",
+          "label": "PNG dọc, cạnh ngắn ≥ 1240 px",
+          "passed": true,
+          "measured": [
+            1240,
+            1754
+          ],
+          "threshold": ">=1240 px, portrait"
+        },
+        {
+          "code": "ratio",
+          "label": "Tỷ lệ theo bìa tham chiếu",
+          "passed": true,
+          "measured": 0.70696,
+          "threshold": "0.70724 ± 0.002"
+        },
+        {
+          "code": "safe_area",
+          "label": "Chữ nằm trọn trong vùng an toàn",
+          "passed": true,
+          "measured": "Tất cả nằm trong lề",
+          "threshold": "112 px"
+        },
+        {
+          "code": "text_overlap",
+          "label": "Các dòng chữ không chồng lấn",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "contrast",
+          "label": "Độ tương phản chữ tối thiểu",
+          "passed": true,
+          "measured": 7.85,
+          "threshold": 4.5
+        },
+        {
+          "code": "font_size",
+          "label": "Cỡ chữ tối thiểu",
+          "passed": true,
+          "measured": 38,
+          "threshold": 26
+        },
+        {
+          "code": "art_text",
+          "label": "Vùng hình không đè vùng chữ",
+          "passed": false,
+          "measured": [
+            "subtitle",
+            "edition"
+          ],
+          "threshold": 0
+        },
+        {
+          "code": "required_text",
+          "label": "Đủ tiêu đề, tên bộ và kỳ phát hành",
+          "passed": true,
+          "measured": {
+            "title": "IELTS",
+            "subtitle": "Speaking Tests\nAnalysis",
+            "edition": "06–2026"
+          },
+          "threshold": "Không rỗng"
+        },
+        {
+          "code": "source",
+          "label": "Có nguồn nội dung và trang bìa đã loại",
+          "passed": true,
+          "measured": "https://zim.vn/sach/ielts-speaking-tests-analysis-june-2026-tong-hop-va-giai-de-thi-ielts-speaking-thang-062026",
+          "threshold": "Nội dung có provenance, không có trang 1"
+        }
+      ]
+    },
+    {
+      "case": "06-readable-outside-brand-margin",
+      "ground_truth_acceptable": true,
+      "technical_predicted_acceptable": false,
+      "reason_for_ground_truth": "Vẫn đọc rõ, chỉ lệch 2 px so với lề thương hiệu; false positive nếu chỉ xét khả năng đọc.",
+      "checks": [
+        {
+          "code": "dimensions",
+          "label": "PNG dọc, cạnh ngắn ≥ 1240 px",
+          "passed": true,
+          "measured": [
+            1240,
+            1754
+          ],
+          "threshold": ">=1240 px, portrait"
+        },
+        {
+          "code": "ratio",
+          "label": "Tỷ lệ theo bìa tham chiếu",
+          "passed": true,
+          "measured": 0.70696,
+          "threshold": "0.70724 ± 0.002"
+        },
+        {
+          "code": "safe_area",
+          "label": "Chữ nằm trọn trong vùng an toàn",
+          "passed": false,
+          "measured": [
+            "title",
+            "subtitle",
+            "subtitle",
+            "edition"
+          ],
+          "threshold": "112 px"
+        },
+        {
+          "code": "text_overlap",
+          "label": "Các dòng chữ không chồng lấn",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "contrast",
+          "label": "Độ tương phản chữ tối thiểu",
+          "passed": true,
+          "measured": 7.85,
+          "threshold": 4.5
+        },
+        {
+          "code": "font_size",
+          "label": "Cỡ chữ tối thiểu",
+          "passed": true,
+          "measured": 38,
+          "threshold": 26
+        },
+        {
+          "code": "art_text",
+          "label": "Vùng hình không đè vùng chữ",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "required_text",
+          "label": "Đủ tiêu đề, tên bộ và kỳ phát hành",
+          "passed": true,
+          "measured": {
+            "title": "IELTS",
+            "subtitle": "Speaking Tests\nAnalysis",
+            "edition": "06–2026"
+          },
+          "threshold": "Không rỗng"
+        },
+        {
+          "code": "source",
+          "label": "Có nguồn nội dung và trang bìa đã loại",
+          "passed": true,
+          "measured": "https://zim.vn/sach/ielts-speaking-tests-analysis-june-2026-tong-hop-va-giai-de-thi-ielts-speaking-thang-062026",
+          "threshold": "Nội dung có provenance, không có trang 1"
+        }
+      ]
+    },
+    {
+      "case": "07-invisible-illustration",
+      "ground_truth_acceptable": false,
+      "technical_predicted_acceptable": true,
+      "reason_for_ground_truth": "Không có hình minh họa. Bộ kiểm tra kỹ thuật chỉ thấy bbox, không thấy ngữ nghĩa pixel.",
+      "checks": [
+        {
+          "code": "dimensions",
+          "label": "PNG dọc, cạnh ngắn ≥ 1240 px",
+          "passed": true,
+          "measured": [
+            1240,
+            1754
+          ],
+          "threshold": ">=1240 px, portrait"
+        },
+        {
+          "code": "ratio",
+          "label": "Tỷ lệ theo bìa tham chiếu",
+          "passed": true,
+          "measured": 0.70696,
+          "threshold": "0.70724 ± 0.002"
+        },
+        {
+          "code": "safe_area",
+          "label": "Chữ nằm trọn trong vùng an toàn",
+          "passed": true,
+          "measured": "Tất cả nằm trong lề",
+          "threshold": "112 px"
+        },
+        {
+          "code": "text_overlap",
+          "label": "Các dòng chữ không chồng lấn",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "contrast",
+          "label": "Độ tương phản chữ tối thiểu",
+          "passed": true,
+          "measured": 7.85,
+          "threshold": 4.5
+        },
+        {
+          "code": "font_size",
+          "label": "Cỡ chữ tối thiểu",
+          "passed": true,
+          "measured": 38,
+          "threshold": 26
+        },
+        {
+          "code": "art_text",
+          "label": "Vùng hình không đè vùng chữ",
+          "passed": true,
+          "measured": 0,
+          "threshold": 0
+        },
+        {
+          "code": "required_text",
+          "label": "Đủ tiêu đề, tên bộ và kỳ phát hành",
+          "passed": true,
+          "measured": {
+            "title": "IELTS",
+            "subtitle": "Speaking Tests\nAnalysis",
+            "edition": "06–2026"
+          },
+          "threshold": "Không rỗng"
+        },
+        {
+          "code": "source",
+          "label": "Có nguồn nội dung và trang bìa đã loại",
+          "passed": true,
+          "measured": "https://zim.vn/sach/ielts-speaking-tests-analysis-june-2026-tong-hop-va-giai-de-thi-ielts-speaking-thang-062026",
+          "threshold": "Nội dung có provenance, không có trang 1"
+        }
+      ]
+    }
+  ]
+}
