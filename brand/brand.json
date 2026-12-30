@@ -1,6 +1,6 @@
 {
   "name": "ZIM Academy",
-  "version": 2,
+  "version": 3,
   "wordmark": "ZIM ACADEMY",
   "logo_asset": null,
   "font_regular": "BeVietnamPro-Regular.ttf",
@@ -9,7 +9,7 @@
   "palettes": {
     "speaking": {
       "label": "Speaking · cam",
-      "top": "#8d3d20",
+      "top": "#203b8d",
       "bottom": "#492516",
       "accent": "#ffd49c"
     },
