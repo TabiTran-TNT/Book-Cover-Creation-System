@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+runtime
+tmp
+__pycache__
+evidence/videos
+evidence/drafts
+data/*.txt
+assets/fonts/Arial*

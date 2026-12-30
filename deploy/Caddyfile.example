@@ -1,0 +1,9 @@
+# Copy to your host's Caddy config, set DOMAIN and STUDIO_PASSWORD_HASH.
+# Generate a password hash with: caddy hash-password
+# Use HTTPS and keep the app reachable only on loopback.
+{$DOMAIN} {
+    basic_auth {
+        editor {$STUDIO_PASSWORD_HASH}
+    }
+    reverse_proxy 127.0.0.1:8765
+}

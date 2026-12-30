@@ -10,3 +10,6 @@ node_modules/
 assets/fonts/Arial*
 # Interior text is fetched from the publisher locally, not redistributed in Git.
 data/*-2026.txt
+evidence/videos/raw/
+evidence/drafts/speaking-first-iteration-uncut.webm
+evidence/drafts/speaking-first-composition.png

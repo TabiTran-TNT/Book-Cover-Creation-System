@@ -1,53 +1,498 @@
 <!doctype html>
 <html lang="vi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZIM Cover Studio — Từ nội dung đến bìa sách</title><link rel="stylesheet" href="/static/style.css"></head>
-<body>
-<aside class="sidebar">
-  <a class="brandmark" href="/" aria-label="ZIM Cover Studio"><b>ZIM<span>®</span></b><small>COVER STUDIO</small></a>
-  <div class="workspace-label">KHÔNG GIAN XUẤT BẢN</div>
-  <nav><button class="nav active" data-page="studio"><span>▧</span> Xưởng bìa sách <i>01</i></button><button class="nav" data-page="brand"><span>◈</span> Bộ nhận diện</button><button class="nav" data-page="library"><span>▤</span> Thư viện & lịch sử</button><button class="nav" data-page="guide"><span>ⓘ</span> Hướng dẫn</button></nav>
-  <div class="sidebar-note"><span class="tiny-spark">✳</span><h4>Một bộ sách.<br>Một dấu ấn nhất quán.</h4><p>Ý tưởng từ nội dung.<br>Nhận diện từ ZIM.</p><div class="mini-palette"><i></i><i></i><i></i></div></div>
-  <div class="sidebar-bottom"><div class="avatar">BT</div><div><b>Biên tập viên</b><small>ZIM Publishing workspace</small></div></div>
-</aside>
-<main>
-  <header class="topbar"><div><span class="breadcrumb">Không gian xuất bản</span><span class="slash">/</span><b id="page-title">Xưởng bìa sách</b></div><div class="top-status"><span class="status-dot"></span><span id="api-status">Đang kiểm tra kết nối</span><span class="divider"></span><span id="brand-version">Nhận diện v1</span></div></header>
-  <section id="page-studio" class="page">
-    <div class="page-heading"><div><div class="eyebrow">TỪ NỘI DUNG ĐẾN THIẾT KẾ</div><h1>Bìa mới. Cùng một dấu ấn<span>.</span></h1><p>Biến bản đọc thử thành bìa sách mang nhận diện ZIM.</p></div><div class="heading-badge"><span>✦</span> Dành cho đội ngũ xuất bản</div></div>
-    <div class="workflow"><div class="flow-step active" data-step="0"><b>1</b><span>Nội dung sách<small>Chọn nguồn & xác nhận</small></span></div><span class="flow-line"></span><div class="flow-step" data-step="1"><b>2</b><span>Ý tưởng & hình ảnh<small>AI tìm một câu chuyện</small></span></div><span class="flow-line"></span><div class="flow-step" data-step="2"><b>3</b><span>Chỉnh sửa & kiểm tra<small>Hoàn thiện từng chi tiết</small></span></div><span class="flow-line"></span><div class="flow-step" data-step="3"><b>4</b><span>Xuất bản<small>PNG đúng kích thước</small></span></div></div>
-    <div class="studio-grid">
-      <section class="panel source-panel"><div class="panel-heading"><div><span class="section-number">01</span><h2>Nội dung đầu vào</h2></div><span class="soft-tag">Bản đọc thử</span></div>
-        <div class="panel-body"><label for="sample-select">Chọn sách để bắt đầu</label><select id="sample-select"><option>Đang tải sách…</option></select><div class="source-link"><span>↗</span><a id="source-link" target="_blank" rel="noreferrer">Mở trang sách trên zim.vn</a></div>
-        <div class="upload-zone"><input id="pdf-upload" type="file" accept="application/pdf" aria-label="Tải bản đọc thử PDF"><span class="upload-icon">↥</span><b>Tải bản đọc thử của bạn</b><span>PDF có text · tối đa 12 MB</span></div>
-        <div class="input-row"><div><label for="book-title">Tiêu đề chính</label><input id="book-title" value="IELTS"></div><div><label for="book-edition">Kỳ phát hành</label><input id="book-edition" value="06–2026"></div></div>
-        <label for="book-subtitle">Tên bộ sách</label><textarea id="book-subtitle" rows="2"></textarea>
-        <label for="book-category">Dòng sách</label><select id="book-category"><option value="speaking">Speaking · cam</option><option value="writing">Writing Task 2 · xanh dương</option><option value="task1">Writing Task 1 · xanh lá</option></select>
-        <div class="label-row"><label for="book-text">Nội dung dùng để tạo ý tưởng</label><span id="text-count">0 ký tự</span></div><textarea id="book-text" rows="5" placeholder="Dán nội dung từ các trang bên trong, không bao gồm trang bìa…"></textarea>
-        <div class="source-info" id="source-info">Chỉ dùng nội dung bên trong sách.</div>
-        <label class="checkbox-label"><input id="cover-excluded" type="checkbox" checked><span>Đã loại trang bìa. Không dùng bìa hiện có của sách này làm tham chiếu.</span></label>
-        <div class="generate-options"><label for="variants">Phương án</label><select id="variants"><option value="1">1 phương án</option><option value="2">2 phương án</option><option value="3">3 phương án</option></select></div>
-        <button id="generate" class="button primary full"><span>✦</span> Tạo bìa bằng AI <span>→</span></button><button id="cached-demo" class="button secondary full">Mở kết quả AI đã lưu</button><p class="cost-note">Tạo mới có phí API. Chỉnh chữ và bố cục không gọi AI.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ZIM Cover Studio — Từ nội dung đến bìa sách</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brandmark" href="/" aria-label="ZIM Cover Studio"
+        ><b>ZIM<span>®</span></b
+        ><small>COVER STUDIO</small></a
+      >
+      <div class="workspace-label">KHÔNG GIAN XUẤT BẢN</div>
+      <nav>
+        <button class="nav active" data-page="studio">
+          <span>▧</span> Xưởng bìa sách <i>01</i></button
+        ><button class="nav" data-page="brand">
+          <span>◈</span> Bộ nhận diện</button
+        ><button class="nav" data-page="library">
+          <span>▤</span> Thư viện & lịch sử</button
+        ><button class="nav" data-page="guide"><span>ⓘ</span> Hướng dẫn</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="tiny-spark">✳</span>
+        <h4>Một bộ sách.<br />Một dấu ấn nhất quán.</h4>
+        <p>Ý tưởng từ nội dung.<br />Nhận diện từ ZIM.</p>
+        <div class="mini-palette"><i></i><i></i><i></i></div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="avatar">BT</div>
+        <div><b>Biên tập viên</b><small>ZIM Publishing workspace</small></div>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div>
+          <span class="breadcrumb">Không gian xuất bản</span
+          ><span class="slash">/</span><b id="page-title">Xưởng bìa sách</b>
+        </div>
+        <div class="top-status">
+          <span class="status-dot"></span
+          ><span id="api-status">Đang kiểm tra kết nối</span
+          ><span class="divider"></span
+          ><span id="brand-version">Nhận diện v1</span>
+        </div>
+      </header>
+      <section id="page-studio" class="page">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">TỪ NỘI DUNG ĐẾN THIẾT KẾ</div>
+            <h1>Bìa mới. Cùng một dấu ấn<span>.</span></h1>
+            <p>Biến bản đọc thử thành bìa sách mang nhận diện ZIM.</p>
+          </div>
+          <div class="heading-badge">
+            <span>✦</span> Dành cho đội ngũ xuất bản
+          </div>
+        </div>
+        <div class="workflow">
+          <div class="flow-step active" data-step="0">
+            <b>1</b
+            ><span>Nội dung sách<small>Chọn nguồn & xác nhận</small></span>
+          </div>
+          <span class="flow-line"></span>
+          <div class="flow-step" data-step="1">
+            <b>2</b
+            ><span>Ý tưởng & hình ảnh<small>AI tìm một câu chuyện</small></span>
+          </div>
+          <span class="flow-line"></span>
+          <div class="flow-step" data-step="2">
+            <b>3</b
+            ><span
+              >Chỉnh sửa & kiểm tra<small>Hoàn thiện từng chi tiết</small></span
+            >
+          </div>
+          <span class="flow-line"></span>
+          <div class="flow-step" data-step="3">
+            <b>4</b><span>Xuất bản<small>PNG đúng kích thước</small></span>
+          </div>
+        </div>
+        <div class="studio-grid">
+          <section class="panel source-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-number">01</span>
+                <h2>Nội dung đầu vào</h2>
+              </div>
+              <span class="soft-tag">Bản đọc thử</span>
+            </div>
+            <div class="panel-body">
+              <label for="sample-select">Chọn sách để bắt đầu</label
+              ><select id="sample-select">
+                <option>Đang tải sách…</option>
+              </select>
+              <div class="source-link">
+                <span>↗</span
+                ><a id="source-link" target="_blank" rel="noreferrer"
+                  >Mở trang sách trên zim.vn</a
+                >
+              </div>
+              <div class="upload-zone">
+                <input
+                  id="pdf-upload"
+                  type="file"
+                  accept="application/pdf"
+                  aria-label="Tải bản đọc thử PDF"
+                /><span class="upload-icon">↥</span
+                ><b>Tải bản đọc thử của bạn</b
+                ><span>PDF có text · tối đa 12 MB</span>
+              </div>
+              <div class="input-row">
+                <div>
+                  <label for="book-title">Tiêu đề chính</label
+                  ><input id="book-title" value="IELTS" />
+                </div>
+                <div>
+                  <label for="book-edition">Kỳ phát hành</label
+                  ><input id="book-edition" value="06–2026" />
+                </div>
+              </div>
+              <label for="book-subtitle">Tên bộ sách</label
+              ><textarea id="book-subtitle" rows="2"></textarea>
+              <label for="book-category">Dòng sách</label
+              ><select id="book-category">
+                <option value="speaking">Speaking · cam</option>
+                <option value="writing">Writing Task 2 · xanh dương</option>
+                <option value="task1">Writing Task 1 · xanh lá</option>
+              </select>
+              <div class="label-row">
+                <label for="book-text">Nội dung dùng để tạo ý tưởng</label
+                ><span id="text-count">0 ký tự</span>
+              </div>
+              <textarea
+                id="book-text"
+                rows="5"
+                placeholder="Dán nội dung từ các trang bên trong, không bao gồm trang bìa…"
+              ></textarea>
+              <div class="source-info" id="source-info">
+                Chỉ dùng nội dung bên trong sách.
+              </div>
+              <label class="checkbox-label"
+                ><input id="cover-excluded" type="checkbox" checked /><span
+                  >Đã loại trang bìa. Không dùng bìa hiện có của sách này làm
+                  tham chiếu.</span
+                ></label
+              >
+              <div class="generate-options">
+                <label for="variants">Phương án</label
+                ><select id="variants">
+                  <option value="1">1 phương án</option>
+                  <option value="2">2 phương án</option>
+                  <option value="3">3 phương án</option>
+                </select>
+              </div>
+              <button id="generate" class="button primary full">
+                <span>✦</span> Tạo bìa bằng AI <span>→</span></button
+              ><button id="cached-demo" class="button secondary full">
+                Mở kết quả AI đã lưu
+              </button>
+              <p class="cost-note">
+                Tạo mới có phí API. Chỉnh chữ và bố cục không gọi AI.
+              </p>
+            </div>
+          </section>
+          <section class="panel canvas-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-number">02</span>
+                <h2>Không gian thiết kế</h2>
+              </div>
+              <span id="preview-tag" class="soft-tag">Chưa có bản nháp</span>
+            </div>
+            <div id="job-progress" class="job-progress hidden" role="status">
+              <span class="spinner"></span>
+              <div>
+                <b id="job-step">Đang chờ…</b
+                ><small
+                  >Có thể mất vài phút. Tác vụ tiếp tục khi bạn chuyển
+                  trang.</small
+                >
+              </div>
+            </div>
+            <div id="empty-canvas" class="empty-canvas">
+              <div class="cover-placeholder">
+                <div class="placeholder-wordmark">ZIM ACADEMY</div>
+                <div class="placeholder-title">Your next<br />great cover.</div>
+                <div class="placeholder-art">
+                  <span class="orbit a"></span><span class="orbit b"></span
+                  ><span class="abstract-book"></span
+                  ><span class="abstract-star">✳</span>
+                </div>
+                <div class="placeholder-bottom">
+                  MỘT Ý TƯỞNG. MỘT CÂU CHUYỆN.
+                </div>
+              </div>
+              <h3>Nội dung hay xứng đáng với một bìa hay.</h3>
+              <p>
+                Chọn bản đọc thử ở bên trái.<br />AI sẽ tìm ý tưởng và tạo minh
+                họa riêng cho cuốn sách.
+              </p>
+            </div>
+            <div id="cover-workspace" class="cover-workspace hidden">
+              <div class="canvas-toolbar">
+                <span id="canvas-label">PHƯƠNG ÁN 01</span>
+                <div>
+                  <button
+                    id="toggle-guides"
+                    class="icon-button"
+                    title="Hiện vùng an toàn"
+                  >
+                    ▦</button
+                  ><button
+                    id="download-draft"
+                    class="icon-button"
+                    title="Tải PNG bản nháp"
+                  >
+                    ↓
+                  </button>
+                </div>
+              </div>
+              <div id="cover-frame" class="cover-frame">
+                <img id="cover-image" alt="Bìa sách đang thiết kế" />
+                <div class="safe-guides hidden"></div>
+              </div>
+              <div class="canvas-caption">
+                <span id="cover-dimensions">1240 × 1754 px</span
+                ><span>PNG · tỷ lệ gốc · các lớp riêng biệt</span>
+              </div>
+              <div id="variants-strip" class="variants-strip"></div>
+            </div>
+            <div class="reference-area">
+              <div class="label-row">
+                <h3>Ngôn ngữ thiết kế tham chiếu</h3>
+                <span>Khác sách đang tạo</span>
+              </div>
+              <div id="references" class="reference-list"></div>
+              <p class="reference-note">
+                Giữ phân cấp chữ, khoảng thở và sắc độ theo dòng sách. Không sao
+                chép hình minh họa.
+              </p>
+            </div>
+          </section>
+          <section class="panel editor-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-number">03</span>
+                <h2>Hoàn thiện bìa</h2>
+              </div>
+              <span>↗</span>
+            </div>
+            <div class="editor-tabs">
+              <button class="active" data-editor="details">Chi tiết</button
+              ><button data-editor="quality">Kiểm tra</button>
+            </div>
+            <div id="editor-empty" class="editor-empty">
+              <div>◧</div>
+              <h3>Mỗi chi tiết, một lớp riêng.</h3>
+              <p>Sửa chữ mà không đổi hình.<br />Đổi nhận diện từ một nơi.</p>
+            </div>
+            <div id="editor-details" class="panel-body hidden">
+              <div class="concept-card">
+                <div class="eyebrow">Ý TƯỞNG CHỦ ĐẠO</div>
+                <h3 id="concept-name"></h3>
+                <p id="concept-idea"></p>
+                <details>
+                  <summary>Vì sao ý tưởng này phù hợp?</summary>
+                  <p id="concept-rationale"></p>
+                  <div id="concept-evidence"></div>
+                </details>
+              </div>
+              <label for="edit-field">Chi tiết muốn chỉnh</label
+              ><select id="edit-field">
+                <option value="subtitle">Tên bộ sách</option>
+                <option value="edition">Kỳ phát hành</option>
+                <option value="title">Tiêu đề chính</option></select
+              ><label for="edit-value">Nội dung mới</label
+              ><textarea id="edit-value" rows="3"></textarea
+              ><button id="save-edit" class="button dark full">
+                Lưu thay đổi này <span>↗</span>
+              </button>
+              <div id="layer-proof" class="layer-proof hidden"></div>
+              <div class="editor-divider"></div>
+              <div class="label-row">
+                <h3>Bố cục</h3>
+                <span>Trong giới hạn nhận diện</span>
+              </div>
+              <label for="title-position"
+                >Vị trí khối chữ
+                <output id="title-position-value">258 px</output></label
+              ><input
+                id="title-position"
+                type="range"
+                min="230"
+                max="460"
+                value="258"
+                step="2"
+              /><label for="art-position"
+                >Vị trí minh họa
+                <output id="art-position-value">820 px</output></label
+              ><input
+                id="art-position"
+                type="range"
+                min="700"
+                max="1050"
+                value="820"
+                step="5"
+              /><button id="save-layout" class="button secondary full">
+                Áp dụng bố cục</button
+              ><button id="apply-brand" class="text-button">
+                ↻ Áp dụng bộ nhận diện hiện tại</button
+              ><a id="audit-download" class="text-button" download
+                >↓ Tải log, prompt & các phiên bản</a
+              >
+            </div>
+            <div id="editor-quality" class="panel-body hidden">
+              <div id="qa-summary"></div>
+              <div id="qa-checks"></div>
+              <button id="run-qa" class="button dark full">
+                Kiểm tra thị giác bằng AI
+              </button>
+              <p class="cost-note">
+                Có phí API. AI có thể bỏ sót lỗi; xem báo cáo đo lường.
+              </p>
+              <button id="release-download" class="button primary full">
+                ↓ Xuất PNG đã kiểm tra
+              </button>
+            </div>
+            <div class="editor-footer">
+              <span>◈</span>
+              <p>
+                Bộ nhận diện được quản lý tập trung.<br /><button
+                  data-goto="brand"
+                >
+                  Mở cài đặt nhận diện →
+                </button>
+              </p>
+            </div>
+          </section>
         </div>
       </section>
-      <section class="panel canvas-panel"><div class="panel-heading"><div><span class="section-number">02</span><h2>Không gian thiết kế</h2></div><span id="preview-tag" class="soft-tag">Chưa có bản nháp</span></div>
-        <div id="job-progress" class="job-progress hidden" role="status"><span class="spinner"></span><div><b id="job-step">Đang chờ…</b><small>Có thể mất vài phút. Tác vụ tiếp tục khi bạn chuyển trang.</small></div></div>
-        <div id="empty-canvas" class="empty-canvas"><div class="cover-placeholder"><div class="placeholder-wordmark">ZIM ACADEMY</div><div class="placeholder-title">Your next<br>great cover.</div><div class="placeholder-art"><span class="orbit a"></span><span class="orbit b"></span><span class="abstract-book"></span><span class="abstract-star">✳</span></div><div class="placeholder-bottom">MỘT Ý TƯỞNG. MỘT CÂU CHUYỆN.</div></div><h3>Nội dung hay xứng đáng với một bìa hay.</h3><p>Chọn bản đọc thử ở bên trái.<br>AI sẽ tìm ý tưởng và tạo minh họa riêng cho cuốn sách.</p></div>
-        <div id="cover-workspace" class="cover-workspace hidden"><div class="canvas-toolbar"><span id="canvas-label">PHƯƠNG ÁN 01</span><div><button id="toggle-guides" class="icon-button" title="Hiện vùng an toàn">▦</button><button id="download-draft" class="icon-button" title="Tải PNG bản nháp">↓</button></div></div><div id="cover-frame" class="cover-frame"><img id="cover-image" alt="Bìa sách đang thiết kế"><div class="safe-guides hidden"></div></div><div class="canvas-caption"><span id="cover-dimensions">1240 × 1754 px</span><span>PNG · tỷ lệ gốc · các lớp riêng biệt</span></div><div id="variants-strip" class="variants-strip"></div></div>
-        <div class="reference-area"><div class="label-row"><h3>Ngôn ngữ thiết kế tham chiếu</h3><span>Khác sách đang tạo</span></div><div id="references" class="reference-list"></div><p class="reference-note">Giữ phân cấp chữ, khoảng thở và sắc độ theo dòng sách. Không sao chép hình minh họa.</p></div>
+      <section id="page-brand" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">MỘT NƠI QUẢN LÝ</div>
+            <h1>Dấu ấn của cả bộ sách<span>.</span></h1>
+            <p>
+              Cập nhật quy định tại đây. Bìa tạo sau sẽ tự áp dụng, không cần
+              sửa code.
+            </p>
+          </div>
+          <button id="save-brand" class="button primary">
+            Lưu bộ nhận diện →
+          </button>
+        </div>
+        <div class="brand-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Quy định thương hiệu</h2>
+              <span id="brand-form-version" class="soft-tag">v1</span>
+            </div>
+            <div class="panel-body">
+              <label for="brand-wordmark">Chữ thương hiệu</label
+              ><input id="brand-wordmark" /><label for="brand-logo"
+                >Logo riêng (tùy chọn)</label
+              ><input
+                type="file"
+                id="brand-logo"
+                accept="image/png,image/jpeg"
+              />
+              <p class="help-text" id="logo-current">
+                Đang dùng wordmark bằng chữ.
+              </p>
+              <label for="brand-font-regular">Font nội dung</label
+              ><select id="brand-font-regular"></select
+              ><label for="brand-font-bold">Font tiêu đề</label
+              ><select id="brand-font-bold"></select
+              ><label for="brand-font-upload">Thêm font TTF / OTF</label
+              ><input
+                id="brand-font-upload"
+                type="file"
+                accept=".ttf,.otf"
+              /><label for="brand-text-color">Màu chữ</label
+              ><input id="brand-text-color" type="color" />
+              <div class="source-info">
+                Wordmark, font, logo và bảng màu được lưu trong một hồ sơ nhận
+                diện có phiên bản.
+              </div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Bảng màu theo dòng sách</h2>
+              <span class="soft-tag">3 dòng sách</span>
+            </div>
+            <div class="panel-body" id="palette-editor"></div>
+            <div class="brand-rule">
+              <b>Quy tắc thiết kế</b>
+              <p>
+                Logo trên trái → IELTS đậm → tên bộ → tháng/năm. Phần hình nằm ở
+                nửa dưới. Một ý tưởng thống nhất thay cho tập hợp đồ vật.
+              </p>
+              <p>
+                Đây là quy tắc suy ra từ bìa tham chiếu, cần ZIM xác nhận trước
+                khi dùng trong sản xuất.
+              </p>
+            </div>
+          </section>
+        </div>
       </section>
-      <section class="panel editor-panel"><div class="panel-heading"><div><span class="section-number">03</span><h2>Hoàn thiện bìa</h2></div><span>↗</span></div>
-        <div class="editor-tabs"><button class="active" data-editor="details">Chi tiết</button><button data-editor="quality">Kiểm tra</button></div>
-        <div id="editor-empty" class="editor-empty"><div>◧</div><h3>Mỗi chi tiết, một lớp riêng.</h3><p>Sửa chữ mà không đổi hình.<br>Đổi nhận diện từ một nơi.</p></div>
-        <div id="editor-details" class="panel-body hidden"><div class="concept-card"><div class="eyebrow">Ý TƯỞNG CHỦ ĐẠO</div><h3 id="concept-name"></h3><p id="concept-idea"></p><details><summary>Vì sao ý tưởng này phù hợp?</summary><p id="concept-rationale"></p><div id="concept-evidence"></div></details></div><label for="edit-field">Chi tiết muốn chỉnh</label><select id="edit-field"><option value="subtitle">Tên bộ sách</option><option value="edition">Kỳ phát hành</option><option value="title">Tiêu đề chính</option></select><label for="edit-value">Nội dung mới</label><textarea id="edit-value" rows="3"></textarea><button id="save-edit" class="button dark full">Lưu thay đổi này <span>↗</span></button><div id="layer-proof" class="layer-proof hidden"></div><div class="editor-divider"></div><div class="label-row"><h3>Bố cục</h3><span>Trong giới hạn nhận diện</span></div><label for="title-position">Vị trí khối chữ <output id="title-position-value">258 px</output></label><input id="title-position" type="range" min="230" max="460" value="258" step="2"><label for="art-position">Vị trí minh họa <output id="art-position-value">820 px</output></label><input id="art-position" type="range" min="700" max="1050" value="820" step="5"><button id="save-layout" class="button secondary full">Áp dụng bố cục</button><button id="apply-brand" class="text-button">↻ Áp dụng bộ nhận diện hiện tại</button><a id="audit-download" class="text-button" download>↓ Tải log, prompt & các phiên bản</a></div>
-        <div id="editor-quality" class="panel-body hidden"><div id="qa-summary"></div><div id="qa-checks"></div><button id="run-qa" class="button dark full">Kiểm tra thị giác bằng AI</button><p class="cost-note">Có phí API. AI có thể bỏ sót lỗi; xem báo cáo đo lường.</p><button id="release-download" class="button primary full">↓ Xuất PNG đã kiểm tra</button></div>
-        <div class="editor-footer"><span>◈</span><p>Bộ nhận diện được quản lý tập trung.<br><button data-goto="brand">Mở cài đặt nhận diện →</button></p></div>
+      <section id="page-library" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">THIẾT KẾ ĐÃ LƯU</div>
+            <h1>Thư viện bìa sách<span>.</span></h1>
+            <p>
+              Mọi lần chỉnh sửa đều giữ phiên bản, prompt và kết quả kiểm tra.
+            </p>
+          </div>
+          <button id="refresh-library" class="button secondary">
+            ↻ Làm mới
+          </button>
+        </div>
+        <div id="library-grid" class="library-grid"></div>
       </section>
-    </div>
-  </section>
-  <section id="page-brand" class="page hidden"><div class="page-heading"><div><div class="eyebrow">MỘT NƠI QUẢN LÝ</div><h1>Dấu ấn của cả bộ sách<span>.</span></h1><p>Cập nhật quy định tại đây. Bìa tạo sau sẽ tự áp dụng, không cần sửa code.</p></div><button id="save-brand" class="button primary">Lưu bộ nhận diện →</button></div><div class="brand-grid"><section class="panel"><div class="panel-heading"><h2>Quy định thương hiệu</h2><span id="brand-form-version" class="soft-tag">v1</span></div><div class="panel-body"><label for="brand-wordmark">Chữ thương hiệu</label><input id="brand-wordmark"><label for="brand-logo">Logo riêng (tùy chọn)</label><input type="file" id="brand-logo" accept="image/png,image/jpeg"><p class="help-text" id="logo-current">Đang dùng wordmark bằng chữ.</p><label for="brand-font-regular">Font nội dung</label><select id="brand-font-regular"></select><label for="brand-font-bold">Font tiêu đề</label><select id="brand-font-bold"></select><label for="brand-font-upload">Thêm font TTF / OTF</label><input id="brand-font-upload" type="file" accept=".ttf,.otf"><label for="brand-text-color">Màu chữ</label><input id="brand-text-color" type="color"><div class="source-info">Wordmark, font, logo và bảng màu được lưu trong một hồ sơ nhận diện có phiên bản.</div></div></section><section class="panel"><div class="panel-heading"><h2>Bảng màu theo dòng sách</h2><span class="soft-tag">3 dòng sách</span></div><div class="panel-body" id="palette-editor"></div><div class="brand-rule"><b>Quy tắc thiết kế</b><p>Logo trên trái → IELTS đậm → tên bộ → tháng/năm. Phần hình nằm ở nửa dưới. Một ý tưởng thống nhất thay cho tập hợp đồ vật.</p><p>Đây là quy tắc suy ra từ bìa tham chiếu, cần ZIM xác nhận trước khi dùng trong sản xuất.</p></div></section></div></section>
-  <section id="page-library" class="page hidden"><div class="page-heading"><div><div class="eyebrow">THIẾT KẾ ĐÃ LƯU</div><h1>Thư viện bìa sách<span>.</span></h1><p>Mọi lần chỉnh sửa đều giữ phiên bản, prompt và kết quả kiểm tra.</p></div><button id="refresh-library" class="button secondary">↻ Làm mới</button></div><div id="library-grid" class="library-grid"></div></section>
-  <section id="page-guide" class="page hidden"><div class="page-heading"><div><div class="eyebrow">BẮT ĐẦU TRONG VÀI PHÚT</div><h1>Một quy trình, từ đầu đến cuối<span>.</span></h1></div></div><div class="guide-grid"><article class="panel panel-body"><h2>1. Chuẩn bị nội dung</h2><p>Chọn một trong hai bản đọc thử đã lấy từ zim.vn, hoặc tải PDF của sách khác. Hệ thống bỏ trang 1 trước khi trích xuất. Với PDF có nhiều trang bìa, hãy loại chúng trước khi tải lên.</p><h2>2. Tạo bìa</h2><p>Điền API key vào file .env trên máy chủ. Chọn 1–3 phương án rồi bấm “Tạo bìa bằng AI”. Bạn thấy bước đang chạy ngay trên giao diện. Không đóng máy chủ khi AI đang làm việc.</p><h2>3. Chỉnh một chi tiết</h2><p>Chọn chi tiết và lưu thay đổi. Hệ thống chỉ dựng lại các lớp cần thiết, có mã kiểm chứng phần được giữ nguyên. Dùng thanh trượt để chỉnh vị trí trong giới hạn nhận diện.</p><h2>4. Kiểm tra và xuất</h2><p>Mở tab Kiểm tra. Sửa lỗi kỹ thuật nếu có, chạy kiểm tra thị giác rồi xuất PNG. Nếu chưa đạt, bạn vẫn có thể tải bản nháp. AI kiểm tra ảnh có thể sai; đây là bản thử nghiệm, chưa chứng minh đủ an toàn để tự phát hành hoàn toàn.</p></article><article class="panel panel-body"><h2>Thông tin rõ ràng</h2><p>“Mở kết quả AI đã lưu” phát lại một kết quả đã tạo và ghi log; không gọi model mới. Chức năng tạo mới cần OpenAI API có billing và quyền dùng model ảnh đã chọn.</p><h2>Chi phí & quyền riêng tư</h2><p>Tạo ý tưởng, tạo minh họa và kiểm tra thị giác là các lệnh gọi có phí. Nội dung đọc thử được gửi đến OpenAI khi tạo mới. Sửa chữ và bố cục diễn ra trên máy chủ, không có phí model.</p><h2>Bộ nhận diện</h2><p>Màu, logo và font được quản lý ở trang Bộ nhận diện. Các bìa cũ giữ nguyên lịch sử; bấm Áp dụng bộ nhận diện hiện tại để tạo phiên bản mới theo quy định vừa đổi.</p><h2>Xuất bằng chứng</h2><p>Mỗi bìa có gói ZIP gồm ảnh minh họa, PNG từng phiên bản, prompt nguyên văn và log kiểm tra. API key luôn được loại khỏi dữ liệu này.</p></article></div></section>
-  <footer class="page-footer"><span>ZIM Cover Studio</span><span>Nội dung dẫn đường. Thiết kế giữ dấu ấn.</span><span>Prototype · 2026</span></footer>
-</main>
-<div id="toast" class="toast hidden" role="alert"></div>
-<script src="/static/app.js"></script>
-</body></html>
+      <section id="page-guide" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">BẮT ĐẦU TRONG VÀI PHÚT</div>
+            <h1>Một quy trình, từ đầu đến cuối<span>.</span></h1>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="panel panel-body">
+            <h2>1. Chuẩn bị nội dung</h2>
+            <p>
+              Chọn một trong hai bản đọc thử đã lấy từ zim.vn, hoặc tải PDF của
+              sách khác. Hệ thống bỏ trang 1 trước khi trích xuất. Với PDF có
+              nhiều trang bìa, hãy loại chúng trước khi tải lên.
+            </p>
+            <h2>2. Tạo bìa</h2>
+            <p>
+              Điền API key vào file .env trên máy chủ. Chọn 1–3 phương án rồi
+              bấm “Tạo bìa bằng AI”. Bạn thấy bước đang chạy ngay trên giao
+              diện. Không đóng máy chủ khi AI đang làm việc.
+            </p>
+            <h2>3. Chỉnh một chi tiết</h2>
+            <p>
+              Chọn chi tiết và lưu thay đổi. Hệ thống chỉ dựng lại các lớp cần
+              thiết, có mã kiểm chứng phần được giữ nguyên. Dùng thanh trượt để
+              chỉnh vị trí trong giới hạn nhận diện.
+            </p>
+            <h2>4. Kiểm tra và xuất</h2>
+            <p>
+              Mở tab Kiểm tra. Sửa lỗi kỹ thuật nếu có, chạy kiểm tra thị giác
+              rồi xuất PNG. Nếu chưa đạt, bạn vẫn có thể tải bản nháp. AI kiểm
+              tra ảnh có thể sai; đây là bản thử nghiệm, chưa chứng minh đủ an
+              toàn để tự phát hành hoàn toàn.
+            </p>
+          </article>
+          <article class="panel panel-body">
+            <h2>Thông tin rõ ràng</h2>
+            <p>
+              “Mở kết quả AI đã lưu” phát lại một kết quả đã tạo và ghi log;
+              không gọi model mới. Chức năng tạo mới cần OpenAI API có billing
+              và quyền dùng model ảnh đã chọn.
+            </p>
+            <h2>Chi phí & quyền riêng tư</h2>
+            <p>
+              Tạo ý tưởng, tạo minh họa và kiểm tra thị giác là các lệnh gọi có
+              phí. Nội dung đọc thử được gửi đến OpenAI khi tạo mới. Sửa chữ và
+              bố cục diễn ra trên máy chủ, không có phí model.
+            </p>
+            <h2>Bộ nhận diện</h2>
+            <p>
+              Màu, logo và font được quản lý ở trang Bộ nhận diện. Các bìa cũ
+              giữ nguyên lịch sử; bấm Áp dụng bộ nhận diện hiện tại để tạo phiên
+              bản mới theo quy định vừa đổi.
+            </p>
+            <h2>Xuất bằng chứng</h2>
+            <p>
+              Mỗi bìa có gói ZIP gồm ảnh minh họa, PNG từng phiên bản, prompt
+              nguyên văn và log kiểm tra. API key luôn được loại khỏi dữ liệu
+              này.
+            </p>
+          </article>
+        </div>
+      </section>
+      <footer class="page-footer">
+        <span>ZIM Cover Studio</span
+        ><span>Nội dung dẫn đường. Thiết kế giữ dấu ấn.</span
+        ><span>Prototype · 2026</span>
+      </footer>
+    </main>
+    <div id="toast" class="toast hidden" role="alert"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

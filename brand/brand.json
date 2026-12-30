@@ -1,15 +1,30 @@
 {
   "name": "ZIM Academy",
-  "version": 1,
+  "version": 2,
   "wordmark": "ZIM ACADEMY",
   "logo_asset": null,
   "font_regular": "BeVietnamPro-Regular.ttf",
   "font_bold": "BeVietnamPro-Bold.ttf",
-  "text_color": "#FFFFFF",
+  "text_color": "#ffffff",
   "palettes": {
-    "speaking": {"label": "Speaking · cam", "top": "#BC4F20", "bottom": "#66260F", "accent": "#FFD49C"},
-    "writing": {"label": "Writing Task 2 · xanh dương", "top": "#0876A8", "bottom": "#142857", "accent": "#BEE6FF"},
-    "task1": {"label": "Writing Task 1 · xanh lá", "top": "#3A7938", "bottom": "#103E27", "accent": "#E8F2AC"}
+    "speaking": {
+      "label": "Speaking · cam",
+      "top": "#8d3d20",
+      "bottom": "#492516",
+      "accent": "#ffd49c"
+    },
+    "writing": {
+      "label": "Writing Task 2 · xanh dương",
+      "top": "#0876a8",
+      "bottom": "#142857",
+      "accent": "#bee6ff"
+    },
+    "task1": {
+      "label": "Writing Task 1 · xanh lá",
+      "top": "#3a7938",
+      "bottom": "#103e27",
+      "accent": "#e8f2ac"
+    }
   },
   "width": 1240,
   "height": 1754,

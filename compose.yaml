@@ -1,0 +1,19 @@
+services:
+  studio:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:8765:8765"
+    restart: unless-stopped
+    volumes:
+      - studio_runtime:/app/runtime
+      - studio_brand:/app/brand
+      - studio_assets:/app/assets
+      - studio_sources:/app/data
+    mem_limit: 3g
+    cpus: 2
+volumes:
+  studio_runtime:
+  studio_brand:
+  studio_assets:
+  studio_sources:
